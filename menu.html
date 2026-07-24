@@ -1,19 +1,62 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Menu · Mediterranean Deli</title>
-<meta name="description" content="Fresh Mediterranean flavors on Franklin — Mediterranean Deli on Franklin Street, Chapel Hill.">
-<link rel="stylesheet" href="styles.css"></head><body>
+<meta content="Fresh Mediterranean flavors on Franklin — Mediterranean Deli on Franklin Street, Chapel Hill." name="description"/>
+<link href="styles.css" rel="stylesheet"/></head><body>
 <header class="nav"><div class="container nav-inner">
-<a href="index.html" class="brand">Mediterranean Deli</a>
-<nav><ul class="nav-links"><li><a href="index.html" class="">Home</a></li><li><a href="menu.html" class="active">Menu</a></li><li><a href="about.html" class="">About</a></li><li><a href="contact.html" class="">Contact</a></li></ul></nav></div></header>
-<section class="hero" style="padding:80px 0"><div class="container">
-<h1>Menu</h1><p>Fresh Mediterranean flavors on Franklin</p></div></section>
+<a class="brand" href="index.html">Mediterranean Deli</a>
+<nav><ul class="nav-links"><li><a class="" href="index.html">Home</a></li><li><a class="active" href="menu.html">Menu</a></li><li><a class="" href="about.html">About</a></li><li><a class="" href="contact.html">Contact</a></li></ul></nav></div></header>
+<section class="hero has-photo" style="padding:80px 0;--hero-img:url('images/img0.jpg')"><div class="container">
+<h1>Menu</h1><p>Fresh Mediterranean flavors on Franklin</p><div class="actions"><a class="btn" href="javascript:void(0)" onclick="openModal('order')">🛒 Order Online</a><a class="btn" href="javascript:void(0)" onclick="openModal('reserve')">📅 Reserve a Table</a></div></div></section>
 <section class="section"><div class="container">
-<div class="grid"><div class="card"><span class="price">$14</span><h3>Chicken Shawarma Platter</h3><p>Marinated chicken, rice, salad, pita</p></div><div class="card"><span class="price">$10</span><h3>Falafel Wrap</h3><p>House falafel, tahini, veggies</p></div><div class="card"><span class="price">$7</span><h3>Hummus &amp; Pita</h3><p>Creamy hummus, warm house-baked pita</p></div><div class="card"><span class="price">$9</span><h3>Greek Salad</h3><p>Feta, olives, cucumber, oregano vinaigrette</p></div><div class="card"><span class="price">$12</span><h3>Lamb Gyro</h3><p>Seasoned lamb, tzatziki, onions</p></div><div class="card"><span class="price">$4</span><h3>Baklava</h3><p>Layered phyllo, walnuts, honey</p></div></div></div></section>
+<div class="grid"><div class="card"><img alt="Chicken Shawarma Platter" class="thumb" loading="lazy" src="images/img1.jpg"/><div class="card-body"><span class="price">$14</span><h3>Chicken Shawarma Platter</h3><p>Marinated chicken, rice, salad, pita</p><button class="menu-add" onclick='addToCart("Chicken Shawarma Platter")'>+ Add to Order</button></div></div><div class="card"><img alt="Falafel Wrap" class="thumb" loading="lazy" src="images/img2.jpg"/><div class="card-body"><span class="price">$10</span><h3>Falafel Wrap</h3><p>House falafel, tahini, veggies</p><button class="menu-add" onclick='addToCart("Falafel Wrap")'>+ Add to Order</button></div></div><div class="card"><img alt="Hummus &amp; Pita" class="thumb" loading="lazy" src="images/img3.jpg"/><div class="card-body"><span class="price">$7</span><h3>Hummus &amp; Pita</h3><p>Creamy hummus, warm house-baked pita</p><button class="menu-add" onclick='addToCart("Hummus &amp; Pita")'>+ Add to Order</button></div></div><div class="card"><img alt="Greek Salad" class="thumb" loading="lazy" src="images/img4.jpg"/><div class="card-body"><span class="price">$9</span><h3>Greek Salad</h3><p>Feta, olives, cucumber, oregano vinaigrette</p><button class="menu-add" onclick='addToCart("Greek Salad")'>+ Add to Order</button></div></div><div class="card"><img alt="Lamb Gyro" class="thumb" loading="lazy" src="images/img1.jpg"/><div class="card-body"><span class="price">$12</span><h3>Lamb Gyro</h3><p>Seasoned lamb, tzatziki, onions</p><button class="menu-add" onclick='addToCart("Lamb Gyro")'>+ Add to Order</button></div></div><div class="card"><img alt="Baklava" class="thumb" loading="lazy" src="images/img2.jpg"/><div class="card-body"><span class="price">$4</span><h3>Baklava</h3><p>Layered phyllo, walnuts, honey</p><button class="menu-add" onclick='addToCart("Baklava")'>+ Add to Order</button></div></div></div></div></section>
 <footer><div class="container">
 <div class="brand">Mediterranean Deli</div>
-<p>410 W Franklin St, Chapel Hill, NC 27516 &nbsp;·&nbsp; (919) 967-2666</p>
+<p>410 W Franklin St, Chapel Hill, NC 27516  ·  (919) 967-2666</p>
 <p style="margin-top:6px">Mon–Sun 11:00am – 9:00pm</p>
-<p style="margin-top:16px">&copy; 2026 Mediterranean Deli · Franklin Street, Chapel Hill, NC · <a href="contact.html">Contact</a></p>
+<p style="margin-top:16px">© 2026 Mediterranean Deli · Franklin Street, Chapel Hill, NC · <a href="contact.html">Contact</a></p>
 </div></footer>
-</body></html>
+
+<div class="modal-bg" id="order"><div class="modal" id="order-body">
+<span class="close" onclick="closeModal('order')">×</span>
+<h3>Your Order</h3><p style="color:var(--muted);font-size:.9rem">Add items below or from the menu.</p>
+<div id="cart-lines"></div><div class="cart-total" id="cart-total"></div>
+<button class="btn" onclick="checkout()" style="width:100%;margin-top:6px">Checkout</button>
+<p class="note">Demo cart. Connect Stripe Payment Links / Toast / Square to accept real payments.</p>
+</div></div>
+<div class="modal-bg" id="reserve"><div class="modal" id="reserve-body">
+<span class="close" onclick="closeModal('reserve')">×</span>
+<h3>Reserve a Table</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Book your spot in seconds.</p>
+<div class="field"><label>Name</label><input required=""/></div>
+<div class="field"><label>Date</label><input type="date"/></div>
+<div class="field"><label>Time</label><input type="time"/></div>
+<div class="field"><label>Party size</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+<button class="btn" onclick="submitForm('reserve-body','Table requested! 🎉')" style="width:100%">Request Reservation</button>
+<p class="note">Demo form. Connect OpenTable or Resy to confirm live bookings.</p>
+</div></div><button class="cart-fab" id="cartFab" onclick="openModal('order')" style="display:none">🛒 View Cart</button>
+<script>
+const MENU = [{"name": "Chicken Shawarma Platter", "price": "$14"}, {"name": "Falafel Wrap", "price": "$10"}, {"name": "Hummus & Pita", "price": "$7"}, {"name": "Greek Salad", "price": "$9"}, {"name": "Lamb Gyro", "price": "$12"}, {"name": "Baklava", "price": "$4"}];
+const CART = {};
+function money(s){const n=parseFloat(String(s).replace(/[^0-9.]/g,''));return isNaN(n)?0:n;}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function addToCart(name){CART[name]=(CART[name]||0)+1;renderCart();openModal('order');}
+function chg(name,d){CART[name]=(CART[name]||0)+d;if(CART[name]<=0)delete CART[name];renderCart();}
+function renderCart(){
+  const el=document.getElementById('cart-lines');if(!el)return;
+  let total=0,html='';const keys=Object.keys(CART);
+  if(!keys.length){el.innerHTML='<p style=\'color:#999\'>Your cart is empty. Add items from the menu.</p>';document.getElementById('cart-total').textContent='';updateFab();return;}
+  keys.forEach(k=>{const it=MENU.find(m=>m.name===k)||{price:'0'};const line=money(it.price)*CART[k];total+=line;
+    html+=`<div class='cart-line'><span>${k}</span><span class='qty'><button onclick=\"chg('${k.replace(/'/g,"\\'")}',-1)\">−</button>${CART[k]}<button onclick=\"chg('${k.replace(/'/g,"\\'")}',1)\">+</button></span></div>`;});
+  el.innerHTML=html;document.getElementById('cart-total').textContent='Total: $'+total.toFixed(2);updateFab();
+}
+function updateFab(){const f=document.getElementById('cartFab');if(!f)return;const c=Object.values(CART).reduce((a,b)=>a+b,0);f.style.display=c?'block':'none';f.textContent='🛒 View Cart ('+c+')';}
+function checkout(){
+  // GO-LIVE HOOK: replace with your Stripe Payment Link / Square Online / Toast URL
+  const c=Object.values(CART).reduce((a,b)=>a+b,0);
+  if(!c){alert('Add some items first!');return;}
+  document.getElementById('order-body').innerHTML='<h3>Order received! 🎉</h3><p style=\'margin-top:10px;color:var(--muted)\'>This demo confirms your order. Connect a Stripe Payment Link or Toast/Square account to accept live payments.</p>';
+}
+function submitForm(id,msg){document.getElementById(id).innerHTML='<h3>'+msg+'</h3><p style=\'margin-top:10px;color:var(--muted)\'>This demo confirms your request. Connect OpenTable/Resy (reservations) or a booking engine to go live.</p>';}
+</script></body></html>

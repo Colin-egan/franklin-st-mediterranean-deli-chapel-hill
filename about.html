@@ -1,12 +1,13 @@
-<!DOCTYPE html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>About · Mediterranean Deli</title>
-<meta name="description" content="Fresh Mediterranean flavors on Franklin — Mediterranean Deli on Franklin Street, Chapel Hill.">
-<link rel="stylesheet" href="styles.css"></head><body>
+<meta content="Fresh Mediterranean flavors on Franklin — Mediterranean Deli on Franklin Street, Chapel Hill." name="description"/>
+<link href="styles.css" rel="stylesheet"/></head><body>
 <header class="nav"><div class="container nav-inner">
-<a href="index.html" class="brand">Mediterranean Deli</a>
-<nav><ul class="nav-links"><li><a href="index.html" class="">Home</a></li><li><a href="menu.html" class="">Menu</a></li><li><a href="about.html" class="active">About</a></li><li><a href="contact.html" class="">Contact</a></li></ul></nav></div></header>
-<section class="hero" style="padding:80px 0"><div class="container">
+<a class="brand" href="index.html">Mediterranean Deli</a>
+<nav><ul class="nav-links"><li><a class="" href="index.html">Home</a></li><li><a class="" href="menu.html">Menu</a></li><li><a class="active" href="about.html">About</a></li><li><a class="" href="contact.html">Contact</a></li></ul></nav></div></header>
+<section class="hero has-photo" style="padding:80px 0;--hero-img:url('images/img0.jpg')"><div class="container">
 <h1>About Us</h1><p>Fresh Mediterranean flavors on Franklin</p></div></section>
 <section class="section"><div class="container split">
 <div><h2>Our Story</h2><p style="color:var(--muted);font-size:1.1rem">Med Deli brings the vibrant, healthy flavors of the Mediterranean to West Franklin Street. Our famous buffet, made-to-order platters, and house-baked pita have made us a Chapel Hill favorite for fresh, wholesome food served with warm hospitality.</p></div>
@@ -21,8 +22,50 @@
 <a class="btn" href="menu.html" style="margin-top:24px">Explore Menu</a></div></section>
 <footer><div class="container">
 <div class="brand">Mediterranean Deli</div>
-<p>410 W Franklin St, Chapel Hill, NC 27516 &nbsp;·&nbsp; (919) 967-2666</p>
+<p>410 W Franklin St, Chapel Hill, NC 27516  ·  (919) 967-2666</p>
 <p style="margin-top:6px">Mon–Sun 11:00am – 9:00pm</p>
-<p style="margin-top:16px">&copy; 2026 Mediterranean Deli · Franklin Street, Chapel Hill, NC · <a href="contact.html">Contact</a></p>
+<p style="margin-top:16px">© 2026 Mediterranean Deli · Franklin Street, Chapel Hill, NC · <a href="contact.html">Contact</a></p>
 </div></footer>
-</body></html>
+
+<div class="modal-bg" id="order"><div class="modal" id="order-body">
+<span class="close" onclick="closeModal('order')">×</span>
+<h3>Your Order</h3><p style="color:var(--muted);font-size:.9rem">Add items below or from the menu.</p>
+<div id="cart-lines"></div><div class="cart-total" id="cart-total"></div>
+<button class="btn" onclick="checkout()" style="width:100%;margin-top:6px">Checkout</button>
+<p class="note">Demo cart. Connect Stripe Payment Links / Toast / Square to accept real payments.</p>
+</div></div>
+<div class="modal-bg" id="reserve"><div class="modal" id="reserve-body">
+<span class="close" onclick="closeModal('reserve')">×</span>
+<h3>Reserve a Table</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">Book your spot in seconds.</p>
+<div class="field"><label>Name</label><input required=""/></div>
+<div class="field"><label>Date</label><input type="date"/></div>
+<div class="field"><label>Time</label><input type="time"/></div>
+<div class="field"><label>Party size</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+<button class="btn" onclick="submitForm('reserve-body','Table requested! 🎉')" style="width:100%">Request Reservation</button>
+<p class="note">Demo form. Connect OpenTable or Resy to confirm live bookings.</p>
+</div></div><button class="cart-fab" id="cartFab" onclick="openModal('order')" style="display:none">🛒 View Cart</button>
+<script>
+const MENU = [{"name": "Chicken Shawarma Platter", "price": "$14"}, {"name": "Falafel Wrap", "price": "$10"}, {"name": "Hummus & Pita", "price": "$7"}, {"name": "Greek Salad", "price": "$9"}, {"name": "Lamb Gyro", "price": "$12"}, {"name": "Baklava", "price": "$4"}];
+const CART = {};
+function money(s){const n=parseFloat(String(s).replace(/[^0-9.]/g,''));return isNaN(n)?0:n;}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function addToCart(name){CART[name]=(CART[name]||0)+1;renderCart();openModal('order');}
+function chg(name,d){CART[name]=(CART[name]||0)+d;if(CART[name]<=0)delete CART[name];renderCart();}
+function renderCart(){
+  const el=document.getElementById('cart-lines');if(!el)return;
+  let total=0,html='';const keys=Object.keys(CART);
+  if(!keys.length){el.innerHTML='<p style=\'color:#999\'>Your cart is empty. Add items from the menu.</p>';document.getElementById('cart-total').textContent='';updateFab();return;}
+  keys.forEach(k=>{const it=MENU.find(m=>m.name===k)||{price:'0'};const line=money(it.price)*CART[k];total+=line;
+    html+=`<div class='cart-line'><span>${k}</span><span class='qty'><button onclick=\"chg('${k.replace(/'/g,"\\'")}',-1)\">−</button>${CART[k]}<button onclick=\"chg('${k.replace(/'/g,"\\'")}',1)\">+</button></span></div>`;});
+  el.innerHTML=html;document.getElementById('cart-total').textContent='Total: $'+total.toFixed(2);updateFab();
+}
+function updateFab(){const f=document.getElementById('cartFab');if(!f)return;const c=Object.values(CART).reduce((a,b)=>a+b,0);f.style.display=c?'block':'none';f.textContent='🛒 View Cart ('+c+')';}
+function checkout(){
+  // GO-LIVE HOOK: replace with your Stripe Payment Link / Square Online / Toast URL
+  const c=Object.values(CART).reduce((a,b)=>a+b,0);
+  if(!c){alert('Add some items first!');return;}
+  document.getElementById('order-body').innerHTML='<h3>Order received! 🎉</h3><p style=\'margin-top:10px;color:var(--muted)\'>This demo confirms your order. Connect a Stripe Payment Link or Toast/Square account to accept live payments.</p>';
+}
+function submitForm(id,msg){document.getElementById(id).innerHTML='<h3>'+msg+'</h3><p style=\'margin-top:10px;color:var(--muted)\'>This demo confirms your request. Connect OpenTable/Resy (reservations) or a booking engine to go live.</p>';}
+</script></body></html>
